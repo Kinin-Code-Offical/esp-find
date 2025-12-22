@@ -1,5 +1,12 @@
+/*
+ * ESP-FIND
+ * Copyright (c) 2025 Kinin-Code-Offical
+ */
+
 bool ICACHE_FLASH_ATTR loadConfiguration()
 {
+    // Note: This code uses ArduinoJson v5. platformio.ini is pinned to version 5.13.4.
+    // Do not upgrade to v6 without rewriting the JSON logic.
 	File configFile = SPIFFS.open("/config.json", "r");
 	if (!configFile)
 	{

@@ -1,14 +1,7 @@
 Import("env")
 import shutil
 import os
-#
-# Dump build environment (for debug)
-# print env.Dump()
-#
 
-#
-# Upload actions
-#
 
 def after_build(source, target, env):
 	shutil.copy(firmware_source, 'bin/generic.bin')

@@ -1,3 +1,10 @@
+/*
+ * ESP-FIND
+ * Copyright (c) 2025 Kinin-Code-Offical
+ *
+ * Based on ESP-RFID
+ */
+
 #define VERSION "1.2.0"
 
 #include "Arduino.h"
@@ -14,7 +21,7 @@
 #include <AsyncMqttClient.h>
 #include <Bounce2.h>
 
- //#define DEBUG
+// #define DEBUG
 
 #ifdef OFFICIALBOARD
 
@@ -54,8 +61,9 @@ int relayPin;
 #include "webh/index.html.gz.h"
 
 #ifdef ESP8266
-extern "C" {
-	#include "user_interface.h"
+extern "C"
+{
+#include "user_interface.h"
 }
 #endif
 
@@ -117,11 +125,10 @@ int timeZone;
 unsigned long nextbeat = 0;
 
 // Add to html mqtt to control the sync
-unsigned long interval = 1800;  // 30 min
+unsigned long interval = 1800; // 30 min
 
 // log events to mqtt
 bool mqttEvents = true;
-
 
 #include "log.esp"
 #include "mqtt.esp"
@@ -156,7 +163,10 @@ void ICACHE_FLASH_ATTR setup()
 	Serial.printf("Flash real size: %u\n\n", realSize);
 	Serial.printf("Flash ide  size: %u\n", ideSize);
 	Serial.printf("Flash ide speed: %u\n", ESP.getFlashChipSpeed());
-	Serial.printf("Flash ide mode:  %s\n", (ideMode == FM_QIO ? "QIO" : ideMode == FM_QOUT ? "QOUT" : ideMode == FM_DIO ? "DIO" : ideMode == FM_DOUT ? "DOUT" : "UNKNOWN"));
+	Serial.printf("Flash ide mode:  %s\n", (ideMode == FM_QIO ? "QIO" : ideMode == FM_QOUT ? "QOUT"
+																	: ideMode == FM_DIO	   ? "DIO"
+																	: ideMode == FM_DOUT   ? "DOUT"
+																						   : "UNKNOWN"));
 	if (ideSize != realSize)
 	{
 		Serial.println("Flash Chip configuration wrong!\n");
@@ -196,7 +206,8 @@ void ICACHE_FLASH_ATTR setup()
 		fallbacktoAPMode();
 		configMode = false;
 	}
-	else {
+	else
+	{
 		configMode = true;
 	}
 	setupWebServer();
@@ -211,7 +222,7 @@ void ICACHE_RAM_ATTR loop()
 	previousLoopMillis = currentMillis;
 
 	button.update();
-	if (button.fell()) 
+	if (button.fell())
 	{
 #ifdef DEBUG
 		Serial.println("Button has been pressed");
@@ -232,7 +243,8 @@ void ICACHE_RAM_ATTR loop()
 		}
 		else
 		{
-			if (!(digitalRead(wifipin)==LEDon)) digitalWrite(wifipin, LEDon);
+			if (!(digitalRead(wifipin) == LEDon))
+				digitalWrite(wifipin, LEDon);
 		}
 	}
 
@@ -256,19 +268,19 @@ void ICACHE_RAM_ATTR loop()
 #endif
 				digitalWrite(relayPin, relayType);
 			}
-			else	// currently ON, need to switch OFF
+			else // currently ON, need to switch OFF
 			{
 #ifdef DEBUG
 				Serial.print("mili : ");
 				Serial.println(millis());
 				Serial.println("deactivating relay now");
-#endif				
+#endif
 				digitalWrite(relayPin, !relayType);
 			}
-			activateRelay = false;	
+			activateRelay = false;
 		}
 	}
-	else if (lockType == 0)	// momentary relay mode
+	else if (lockType == 0) // momentary relay mode
 	{
 		if (activateRelay)
 		{
