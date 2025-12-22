@@ -90,6 +90,10 @@ void ICACHE_FLASH_ATTR setupWebServer() {
 		request->send(response);
 	});
 
+    server.on("/manifest.json", HTTP_GET, [](AsyncWebServerRequest *request) {
+        request->send(SPIFFS, "/manifest.json", "application/json");
+    });
+
 	if (http_pass == NULL) {
 		http_pass = strdup("admin");
 	}

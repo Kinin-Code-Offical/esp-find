@@ -20,6 +20,8 @@
 #include "Ntp.h"
 #include <AsyncMqttClient.h>
 #include <Bounce2.h>
+#include <Syslog.h>
+#include <WiFiUdp.h>
 
 // #define DEBUG
 
@@ -73,6 +75,11 @@ Ticker mqttReconnectTimer;
 WiFiEventHandler wifiDisconnectHandler, wifiConnectHandler;
 Bounce button;
 DNSServer dnsServer;
+
+// Syslog
+WiFiUDP udpClient;
+Syslog syslog(udpClient, SYSLOG_PROTO_IETF);
+bool syslogEnabled = false;
 
 AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");

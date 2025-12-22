@@ -78,6 +78,31 @@ void ICACHE_FLASH_ATTR rfidloop()
 		}
 
 	}
+    // UHF Reader Support (Generic Serial)
+    else if (readerType == 7)
+    {
+        if (Serial.available() > 0)
+        {
+            // Simple implementation: Read until newline or timeout
+            // Adjust based on specific UHF reader protocol
+            String data = Serial.readStringUntil('\n');
+            data.trim();
+            if (data.length() > 0)
+            {
+                uid = data;
+                type = "UHF";
+                cooldown = millis() + 2000;
+#ifdef DEBUG
+                Serial.print(F("[ INFO ] UHF UID: "));
+                Serial.println(uid);
+#endif
+            }
+        }
+        else
+        {
+            return;
+        }
+    }
 	else if (readerType > 2)
 	{
 		while (Serial.available() > 0)
