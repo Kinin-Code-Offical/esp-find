@@ -28,6 +28,7 @@
   "general": {
     "hostnm": "esp-find",
     "restart": 0,
+    "user": "admin",
     "pswd": "admin"
   },
   "mqtt": {

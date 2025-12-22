@@ -3,6 +3,9 @@
  * Copyright (c) 2025 Kinin-Code-Offical
  */
 
+unsigned long lastLoginAttempt = 0;
+const unsigned long LOGIN_RATE_LIMIT = 2000; // 2 seconds
+
 void ICACHE_FLASH_ATTR setupWebServer() {
 	server.addHandler(&ws);
 	ws.onEvent(onWsEvent);
@@ -92,6 +95,13 @@ void ICACHE_FLASH_ATTR setupWebServer() {
 	}
 	server.on("/login", HTTP_GET, [](AsyncWebServerRequest *request) {
 		String remoteIP = printIP(request->client()->remoteIP());
+        
+        if (millis() - lastLoginAttempt < LOGIN_RATE_LIMIT) {
+            request->send(429, "text/plain", "Too Many Requests");
+            return;
+        }
+        lastLoginAttempt = millis();
+
 		if (!request->authenticate(http_username, http_pass)) {
 			writeEvent("WARN", "websrv", "New login attempt", remoteIP);
 			return request->requestAuthentication();

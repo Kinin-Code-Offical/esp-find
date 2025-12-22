@@ -10,10 +10,10 @@
 
 ## Phase 2: Security Enhancements
 
-- [ ] Remove hardcoded credentials.
-- [ ] Implement captive portal for initial configuration.
+- [x] Remove hardcoded credentials.
+- [x] Implement captive portal for initial configuration.
 - [ ] Add HTTPS support (if feasible).
-- [ ] Add rate limiting for API endpoints.
+- [x] Add rate limiting for API endpoints.
 
 ## Phase 3: Feature Expansion
 
