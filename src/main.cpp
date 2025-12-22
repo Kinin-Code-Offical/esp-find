@@ -8,13 +8,13 @@
 #define VERSION "1.2.0"
 
 #include "Arduino.h"
-#include <ESP8266WiFi.h>
+#include "compat.h"
 #include <SPI.h>
-#include <ESP8266mDNS.h>
 #include <ArduinoJson.h>
 #include <FS.h>
 #include <ESPAsyncTCP.h>
 #include <ESPAsyncWebServer.h>
+#include <DNSServer.h>
 #include <TimeLib.h>
 #include <Ticker.h>
 #include "Ntp.h"
@@ -72,6 +72,7 @@ AsyncMqttClient mqttClient;
 Ticker mqttReconnectTimer;
 WiFiEventHandler wifiDisconnectHandler, wifiConnectHandler;
 Bounce button;
+DNSServer dnsServer;
 
 AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
@@ -85,7 +86,7 @@ uint8_t buttonPin = 255;
 #define LEDoff HIGH
 #define LEDon LOW
 
-// Variables for whole scope
+/har *http_username = NULL
 const char *http_username = "admin";
 char *http_pass = NULL;
 unsigned long previousMillis = 0;
@@ -212,10 +213,18 @@ void ICACHE_FLASH_ATTR setup()
 	}
 	setupWebServer();
 	writeEvent("INFO", "sys", "System setup completed, running", "");
+    
+    if (inAPMode) {
+        dnsServer.start(53, "*", WiFi.softAPIP());
+    }
 }
 
 void ICACHE_RAM_ATTR loop()
 {
+    if (inAPMode) {
+        dnsServer.processNextRequest();
+    }
+
 	currentMillis = millis();
 	deltaTime = currentMillis - previousLoopMillis;
 	uptime = NTP.getUptimeSec();

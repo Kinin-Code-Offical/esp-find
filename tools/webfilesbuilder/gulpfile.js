@@ -66,7 +66,7 @@ function stylesConcat() {
       concat({
         path: "required.css",
         stat: {
-          mode: 0666,
+          mode: 0o666,
         },
       })
     )
@@ -219,7 +219,7 @@ function scriptsConcat() {
       concat({
         path: "required.js",
         stat: {
-          mode: 0666,
+          mode: 0o666,
         },
       })
     )

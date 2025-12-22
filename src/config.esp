@@ -119,7 +119,14 @@ bool ICACHE_FLASH_ATTR loadConfiguration()
 	const char *password = network["pswd"];
 	wmode = network["wmode"];
 	http_pass = strdup(general["pswd"]);
-	ws.setAuthentication("admin", http_pass);
+    
+    if (general.containsKey("user")) {
+        http_username = strdup(general["user"]);
+    } else {
+        http_username = strdup("admin");
+    }
+
+	ws.setAuthentication(http_username, http_pass);
 	if (wmode == 1)
 	{
 		int hid = network["hide"];

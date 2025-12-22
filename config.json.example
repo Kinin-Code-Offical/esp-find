@@ -1,0 +1,48 @@
+{
+  "network": {
+    "ssid": "YourWiFiSSID",
+    "pswd": "YourWiFiPassword",
+    "wmode": 1,
+    "hide": 0,
+    "dhcp": 1,
+    "ip": "192.168.1.200",
+    "mask": "255.255.255.0",
+    "gateway": "192.168.1.1",
+    "dns": "8.8.8.8",
+    "bssid": "00:00:00:00:00:00",
+    "offtime": 0
+  },
+  "hardware": {
+    "wifipin": 255,
+    "buttonpin": 255,
+    "readerType": 0,
+    "wgd0pin": 4,
+    "wgd1pin": 5,
+    "sspin": 15,
+    "rfidgain": 0,
+    "relayPin": 13,
+    "relayType": 1,
+    "activateTime": 2000,
+    "lockType": 0
+  },
+  "general": {
+    "hostnm": "esp-find",
+    "restart": 0,
+    "pswd": "admin"
+  },
+  "mqtt": {
+    "enabled": 0,
+    "host": "192.168.1.10",
+    "port": 1883,
+    "user": "mqtt_user",
+    "pswd": "mqtt_password",
+    "topic": "esp-find",
+    "syncRate": 1800,
+    "mqttEvents": true
+  },
+  "ntp": {
+    "server": "pool.ntp.org",
+    "interval": 30,
+    "timezone": 0
+  }
+}
