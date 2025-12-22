@@ -20,10 +20,10 @@
 - [x] Support for more RFID readers (e.g., UHF).
 - [x] Enhanced logging (syslog support).
 - [x] Mobile-friendly UI improvements.
-- [ ] OTA updates from GitHub Releases.
+- [x] OTA updates from GitHub Releases.
 
 ## Phase 4: Testing & Validation
 
-- [ ] Unit tests for core logic.
-- [ ] Integration tests with hardware mockups.
-- [ ] CI/CD pipeline setup.
+- [x] Unit tests for core logic.
+- [x] Integration tests with hardware mockups.
+- [x] CI/CD pipeline setup.

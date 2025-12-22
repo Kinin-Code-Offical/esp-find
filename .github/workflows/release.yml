@@ -1,0 +1,44 @@
+name: Release Firmware
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: "3.9"
+
+      - name: Install PlatformIO
+        run: pip install --upgrade platformio
+
+      - name: Build ESP8266 (NodeMCU)
+        run: pio run -e nodemcuv2
+
+      - name: Build ESP32
+        run: pio run -e esp32dev
+
+      - name: Rename Binaries
+        run: |
+          mv .pio/build/nodemcuv2/firmware.bin esp-find-esp8266.bin
+          mv .pio/build/esp32dev/firmware.bin esp-find-esp32.bin
+
+      - name: Create Release
+        uses: softprops/action-gh-release@v1
+        if: startsWith(github.ref, 'refs/tags/')
+        with:
+          files: |
+            esp-find-esp8266.bin
+            esp-find-esp32.bin
+          generate_release_notes: true

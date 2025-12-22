@@ -1489,7 +1489,9 @@ function login() {
 }
 
 function getLatestReleaseInfo() {
-  $.getJSON("https://api.github.com/repos/marelab/esp-rfid/releases/latest")
+  $.getJSON(
+    "https://api.github.com/repos/Kinin-Code-Offical/esp-find/releases/latest"
+  )
     .done(function (release) {
       var asset = release.assets[0];
       var downloadCount = 0;
