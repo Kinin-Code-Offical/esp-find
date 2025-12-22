@@ -10,7 +10,7 @@
   "author": "Kinin-Code-Offical",
   "license": "UNLICENSED",
   "dependencies": {
-    "gulp": "^4.0.2",
+    "gulp": "^5.0.1",
     "gulp-concat": "^2.6.1",
     "gulp-flatmap": "^1.0.2",
     "gulp-gzip": "^1.4.2",
