@@ -10,16 +10,16 @@
 
 ## Phase 2: Security Enhancements
 
-- [ ] Remove hardcoded credentials.
-- [ ] Implement captive portal for initial configuration.
+- [x] Remove hardcoded credentials.
+- [x] Implement captive portal for initial configuration.
 - [ ] Add HTTPS support (if feasible).
-- [ ] Add rate limiting for API endpoints.
+- [x] Add rate limiting for API endpoints.
 
 ## Phase 3: Feature Expansion
 
-- [ ] Support for more RFID readers (e.g., UHF).
-- [ ] Enhanced logging (syslog support).
-- [ ] Mobile-friendly UI improvements.
+- [x] Support for more RFID readers (e.g., UHF).
+- [x] Enhanced logging (syslog support).
+- [x] Mobile-friendly UI improvements.
 - [ ] OTA updates from GitHub Releases.
 
 ## Phase 4: Testing & Validation

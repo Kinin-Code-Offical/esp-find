@@ -230,6 +230,22 @@ bool ICACHE_FLASH_ATTR loadConfiguration()
 #endif
 		connectToMqtt();
 	}
+    
+    // Syslog Setup
+    if (general.containsKey("syslog_host")) {
+        String syslogHost = general["syslog_host"];
+        int syslogPort = general["syslog_port"];
+        if (syslogHost.length() > 0) {
+            syslog.server(syslogHost.c_str(), syslogPort);
+            syslog.deviceHostname(deviceHostname);
+            syslog.appName("ESP-FIND");
+            syslogEnabled = true;
+#ifdef DEBUG
+            Serial.println("[ INFO ] Syslog enabled");
+#endif
+        }
+    }
+
 #ifdef DEBUG
 	Serial.println(F("[ INFO ] Configuration done."));
 #endif

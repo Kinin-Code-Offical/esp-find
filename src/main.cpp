@@ -20,6 +20,8 @@
 #include "Ntp.h"
 #include <AsyncMqttClient.h>
 #include <Bounce2.h>
+#include <Syslog.h>
+#include <WiFiUdp.h>
 
 // #define DEBUG
 
@@ -74,6 +76,11 @@ WiFiEventHandler wifiDisconnectHandler, wifiConnectHandler;
 Bounce button;
 DNSServer dnsServer;
 
+// Syslog
+WiFiUDP udpClient;
+Syslog syslog(udpClient, SYSLOG_PROTO_IETF);
+bool syslogEnabled = false;
+
 AsyncWebServer server(80);
 AsyncWebSocket ws("/ws");
 
@@ -86,8 +93,7 @@ uint8_t buttonPin = 255;
 #define LEDoff HIGH
 #define LEDon LOW
 
-/har *http_username = NULL
-const char *http_username = "admin";
+/ har *http_username = NULL const char *http_username = "admin";
 char *http_pass = NULL;
 unsigned long previousMillis = 0;
 unsigned long previousLoopMillis = 0;
@@ -157,6 +163,7 @@ void ICACHE_FLASH_ATTR setup()
 	Serial.print(F("[ INFO ] ESP RFID v"));
 	Serial.println(VERSION);
 
+#ifdef ESP8266
 	uint32_t realSize = ESP.getFlashChipRealSize();
 	uint32_t ideSize = ESP.getFlashChipSize();
 	FlashMode_t ideMode = ESP.getFlashChipMode();
@@ -176,6 +183,11 @@ void ICACHE_FLASH_ATTR setup()
 	{
 		Serial.println("Flash Chip configuration ok.\n");
 	}
+#endif
+#ifdef ESP32
+	Serial.printf("Flash size: %u\n", ESP.getFlashChipSize());
+	Serial.printf("Flash speed: %u\n", ESP.getFlashChipSpeed());
+#endif
 #endif
 
 	if (!SPIFFS.begin())
@@ -213,17 +225,19 @@ void ICACHE_FLASH_ATTR setup()
 	}
 	setupWebServer();
 	writeEvent("INFO", "sys", "System setup completed, running", "");
-    
-    if (inAPMode) {
-        dnsServer.start(53, "*", WiFi.softAPIP());
-    }
+
+	if (inAPMode)
+	{
+		dnsServer.start(53, "*", WiFi.softAPIP());
+	}
 }
 
 void ICACHE_RAM_ATTR loop()
 {
-    if (inAPMode) {
-        dnsServer.processNextRequest();
-    }
+	if (inAPMode)
+	{
+		dnsServer.processNextRequest();
+	}
 
 	currentMillis = millis();
 	deltaTime = currentMillis - previousLoopMillis;

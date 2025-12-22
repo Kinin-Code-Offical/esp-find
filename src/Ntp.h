@@ -1,8 +1,12 @@
 #ifndef NTP_H_
 #define NTP_H_
 
-#include <ESP8266WiFi.h>
+#include "compat.h"
+#ifdef ESP32
+#include <AsyncUDP.h>
+#else
 #include <ESPAsyncUDP.h>
+#endif
 #include <TimeLib.h>
 
 #define NTP_PACKET_SIZE 48 // NTP time is in the first 48 bytes of message
