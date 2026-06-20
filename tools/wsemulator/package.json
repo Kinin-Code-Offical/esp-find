@@ -9,6 +9,6 @@
   "author": "Kinin-Code-Offical",
   "license": "UNLICENSED",
   "dependencies": {
-    "ws": "^5.2.4"
+    "ws": "^5.2.5"
   }
 }
